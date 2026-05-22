@@ -1,0 +1,41 @@
+{
+  "_comment": "Copy this to .claude/settings.json. Project-level settings. Tweak as you go.",
+
+  "permissions": {
+    "_comment_permissions": "Tools listed here run without asking. Be specific; broad permissions defeat the safety net.",
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(pwd)",
+      "Bash(cat:*)",
+      "Bash(rg:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "Bash(fd:*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git branch*)",
+      "Bash(gh issue view*)",
+      "Bash(gh pr view*)",
+      "Bash(jq:*)",
+      "Read(*)",
+      "Glob(*)",
+      "Grep(*)"
+    ],
+    "deny": [
+      "Bash(rm -rf*)",
+      "Bash(git push --force*)",
+      "Bash(git reset --hard*)"
+    ]
+  },
+
+  "hooks": {
+    "_comment": "Optional automation that runs on lifecycle events. Empty by default; add as you need.",
+    "PreToolUse": [],
+    "PostToolUse": [],
+    "Stop": []
+  },
+
+  "model": "claude-sonnet-4-6",
+  "_comment_model": "Default model. Switch in session with /model. Options: claude-opus-4-7, claude-sonnet-4-6, claude-haiku-4-5-20251001"
+}

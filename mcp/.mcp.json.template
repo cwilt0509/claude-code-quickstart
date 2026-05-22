@@ -1,0 +1,91 @@
+{
+  "_comment": "Copy this to .mcp.json at your project root. Delete the MCP blocks you won't use. Keys come from .env, never paste them here.",
+
+  "mcpServers": {
+
+    "firecrawl": {
+      "_comment": "Web scraping. The default for retrieval. See mcp/per-mcp/firecrawl.md",
+      "command": "npx",
+      "args": ["-y", "firecrawl-mcp"],
+      "env": {
+        "FIRECRAWL_API_KEY": "${FIRECRAWL_API_KEY}"
+      }
+    },
+
+    "playwright": {
+      "_comment": "Browser automation for JS-heavy sites and login flows. See mcp/per-mcp/playwright.md",
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    },
+
+    "puppeteer": {
+      "_comment": "Fallback when Playwright errors. See mcp/per-mcp/puppeteer.md",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-puppeteer"]
+    },
+
+    "brightdata": {
+      "_comment": "SERP / URL discovery. See mcp/per-mcp/brightdata.md",
+      "command": "npx",
+      "args": ["-y", "@brightdata/mcp"],
+      "env": {
+        "API_TOKEN": "${BRIGHTDATA_API_KEY}"
+      }
+    },
+
+    "github": {
+      "_comment": "Repos, issues, PRs, code search. See mcp/per-mcp/github.md",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      }
+    },
+
+    "slack": {
+      "_comment": "Channels, messages, threads. See mcp/per-mcp/slack.md",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-slack"],
+      "env": {
+        "SLACK_BOT_TOKEN": "${SLACK_BOT_TOKEN}",
+        "SLACK_TEAM_ID": "${SLACK_TEAM_ID}"
+      }
+    },
+
+    "notion": {
+      "_comment": "Pages, databases, blocks. See mcp/per-mcp/notion.md",
+      "command": "npx",
+      "args": ["-y", "@notionhq/notion-mcp-server"],
+      "env": {
+        "OPENAPI_MCP_HEADERS": "{\"Authorization\":\"Bearer ${NOTION_API_KEY}\",\"Notion-Version\":\"2022-06-28\"}"
+      }
+    },
+
+    "apify": {
+      "_comment": "Platform-specific scrapers (LinkedIn, Twitter, Maps). See mcp/per-mcp/apify.md",
+      "command": "npx",
+      "args": ["-y", "@apify/actors-mcp-server"],
+      "env": {
+        "APIFY_TOKEN": "${APIFY_TOKEN}"
+      }
+    },
+
+    "gmail": {
+      "_comment": "Read, draft, send Gmail. OAuth on first run. See mcp/per-mcp/gmail.md",
+      "command": "npx",
+      "args": ["-y", "@gongrzhe/server-gmail-autoauth-mcp"]
+    },
+
+    "calendar": {
+      "_comment": "Google Calendar events. OAuth. See mcp/per-mcp/calendar.md",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-google-calendar"]
+    },
+
+    "drive": {
+      "_comment": "Google Drive files. OAuth. See mcp/per-mcp/drive.md",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-google-drive"]
+    }
+  }
+}
